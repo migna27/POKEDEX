@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    /* fondo partido en diagonal: rojo arriba, blanco abajo y la franja gris en medio */
+    background: linear-gradient(
+        to bottom left,
+        #ff5b5b 0%,
+        #ff5b5b 49%,
+        #4a4a4a 49%,
+        #4a4a4a 50.6%,
+        #ffffff 50.6%,
+        #ffffff 100%
+    );
+    background-attachment: fixed;
+}
+
+main {
+    flex: 1;
+    padding: 0 16px 32px;
+}
+
+/* ---- encabezado y pie (vienen de base.html) ---- */
+
+header nav {
+    padding: 12px 16px;
+}
+
+header nav a {
+    color: #2b2b2b;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    padding: 14px 16px;
+    color: #555;
+    font-size: 0.75rem;
+}
+
+/* ---- titulo ---- */
+
+.titulo {
+    text-align: center;
+    color: #ffcb05;
+    font-size: 2.6rem;
+    letter-spacing: 2px;
+    padding: 8px 0 22px;
+    /* contorno azul alrededor de las letras */
+    text-shadow:
+        -2px -2px 0 #2a4b9b,
+         2px -2px 0 #2a4b9b,
+        -2px  2px 0 #2a4b9b,
+         2px  2px 0 #2a4b9b,
+         0    5px 0 #1d3570;
+}
+
+/* ---- contenedor principal ---- */
+
+.pokedex {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 640px;
+    max-width: 100%;
+    height: 430px;
+    margin: 0 auto;
+    border: 6px solid #c62828;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- izquierda: listado ---- */
+
+.panel-lista {
+    width: 38%;
+    background: #f8f7fc;
+    overflow-y: auto;
+    border-right: 4px solid #2b2b2b;
+}
+
+#lista-pokemon {
+    list-style: none;
+}
+
+#lista-pokemon li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    font-size: 0.95rem;
+    color: #333;
+    border-bottom: 1px solid #ecebf3;
+    border-left: 4px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+#lista-pokemon li .numero {
+    color: #999;
+    font-size: 0.8rem;
+    font-weight: bold;
+    min-width: 38px;
+}
+
+#lista-pokemon li:hover {
+    background: #eeedf7;
+}
+
+#lista-pokemon li.activo {
+    background: #ffe3e3;
+    border-left-color: #e53935;
+    font-weight: bold;
+}
+
+/* ---- derecha: detalle ---- */
+
+.panel-detalle {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px;
+    background: linear-gradient(160deg, #ff6b6b, #e53935);
+}
+
+.foto {
+    width: 190px;
+    height: 175px;
+    background: #fff;
+    border: 4px solid #2b2b2b;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 4px #e8e8e8, 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.foto img {
+    max-width: 85%;
+    max-height: 85%;
+}
+
+.foto img[src=""] {
+    display: none;
+}
+
+/* uno o dos tipos */
+.tipos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tipo {
+    display: inline-block;
+    min-width: 80px;
+    min-height: 22px;
+    text-align: center;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #111;
+    background: #d6d6d6;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* si el primer tipo tiene texto y el segundo no, el segundo se oculta (pokemon de un solo tipo) */
+.tipo:not(:empty) + .tipo:empty {
+    display: none;
+}
+
+.tipo.normal   { background: #a8a77a; }
+.tipo.fire     { background: #ff9d55; }
+.tipo.water    { background: #6390f0; color: #fff; }
+.tipo.grass    { background: #7ac74c; }
+.tipo.electric { background: #f7d02c; }
+.tipo.ice      { background: #96d9d6; }
+.tipo.fighting { background: #c22e28; color: #fff; }
+.tipo.poison   { background: #a33ea1; color: #fff; }
+.tipo.ground   { background: #e2bf65; }
+.tipo.flying   { background: #a98ff3; }
+.tipo.psychic  { background: #f95587; color: #fff; }
+.tipo.bug      { background: #a6b91a; }
+.tipo.rock     { background: #b6a136; }
+.tipo.ghost    { background: #735797; color: #fff; }
+.tipo.dragon   { background: #6f35fc; color: #fff; }
+.tipo.dark     { background: #705746; color: #fff; }
+.tipo.steel    { background: #b7b7ce; }
+.tipo.fairy    { background: #d685ad; }
+
+.descripcion {
+    width: 100%;
+    min-height: 80px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    text-align: center;
+    color: #333;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* el pikachu de la esquina */
+.mascota {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    height: 90vh;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ---- pantallas medianas ---- */
+@media (max-width: 900px) {
+    .mascota {
+        display: none;
+    }
+}
+
+/* ---- celulares ---- */
+@media (max-width: 600px) {
+    .titulo {
+        font-size: 2rem;
+    }
+
+    .pokedex {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .panel-lista {
+        width: 100%;
+        height: 200px;
+        border-right: none;
+        border-bottom: 4px solid #2b2b2b;
+    }
+
+    .foto {
+        width: 160px;
+        height: 150px;
+    }
+}

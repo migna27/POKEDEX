@@ -1,11 +1,30 @@
 {% extends "pokedex/base.html" %}
 
-{% block title %}Inicio | Pokédex{% endblock %}
+{% block title %}Pokedex App{% endblock %}
 
 {% block content %}
-<section>
-    <h1>Pokédex</h1>
-    <p>Renderizado de plantilla base funcionando correctamente.</p>
-    <!-- TODO: Mostrar listado y filtros de Pokémon -->
-</section>
+<h1 class="titulo">Pokedex App</h1>
+
+<div class="pokedex">
+    <!-- lista de pokemon -->
+    <section class="panel-lista">
+        <ul id="lista-pokemon"></ul>
+    </section>
+
+    <!-- pokemon seleccionado -->
+    <section class="panel-detalle">
+        <div class="foto">
+            <img id="foto-pokemon" src="" alt="">
+        </div>
+
+        <div class="tipos">
+            <span class="tipo" id="tipo-1"></span>
+            <span class="tipo" id="tipo-2"></span>
+        </div>
+
+        <p class="descripcion" id="descripcion-pokemon"></p>
+    </section>
+</div>
+
+<img class="mascota" src="img/pikachu.png" alt="" onerror="this.style.display='none'">
 {% endblock %}
