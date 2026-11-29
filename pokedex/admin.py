@@ -1,3 +1,3 @@
 from django.contrib import admin
 
-# TODO: Registrar modelos en el panel de administración si se requiere.
+# todo: registrar modelos en el panel de administracion si se requiere.

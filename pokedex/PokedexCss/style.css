@@ -226,7 +226,7 @@ footer {
     display: none;
 }
 
-/* las clases salen del nombre del tipo en la BD sin acentos */
+/* las clases salen del nombre del tipo en la bd sin acentos */
 .tipo.normal    { background: #a8a77a; }
 .tipo.fuego     { background: #ff9d55; }
 .tipo.agua      { background: #6390f0; color: #fff; }

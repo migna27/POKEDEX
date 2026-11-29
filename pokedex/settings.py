@@ -22,7 +22,7 @@ def _load_env(env_path: Path) -> None:
         if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
             value = value[1:-1]
         if key:
-            os.environ.setdefault(key, value)
+            os.environ[key] = value
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -85,29 +85,20 @@ TEMPLATES = [
 WSGI_APPLICATION = 'pokedex.wsgi.application'
 
 # Database
-DB_ENABLED = os.environ.get('DB_ENABLED', 'False').lower() == 'true'
-
-if DB_ENABLED:
-    DATABASES = {
-        'default': {
-            'ENGINE': os.environ['DB_ENGINE'],
-            'NAME': os.environ['DB_NAME'],
-            'USER': os.environ['DB_USER'],
-            'PASSWORD': os.environ['DB_PASSWORD'],
-            'HOST': os.environ['DB_HOST'],
-            'PORT': os.environ['DB_PORT'],
-            'OPTIONS': {
-                'charset': 'utf8mb4',
-                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-            },
-        }
+DATABASES = {
+    'default': {
+        'ENGINE': os.environ['DB_ENGINE'],
+        'NAME': os.environ['DB_NAME'],
+        'USER': os.environ['DB_USER'],
+        'PASSWORD': os.environ['DB_PASSWORD'],
+        'HOST': os.environ['DB_HOST'],
+        'PORT': os.environ['DB_PORT'],
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.dummy',
-        }
-    }
+}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [

@@ -1,4 +1,4 @@
-// lo usan "Ver" y "Eliminar": al dar clic en la lista se pinta el cuadro de la derecha
+// lo usan "ver" y "eliminar": al dar clic en la lista se pinta el cuadro de la derecha
 const datos = JSON.parse(document.getElementById('datos-pokemon').textContent);
 const items = document.querySelectorAll('#lista-pokemon li[data-id]');
 const foto = document.getElementById('foto-pokemon');

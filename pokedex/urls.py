@@ -4,14 +4,14 @@ from django.urls import path
 from . import views
 
 # ---------------------------------------------------------------------------
-# 1. Administración de Django
+# 1. administracion de django
 # ---------------------------------------------------------------------------
 admin_urlpatterns = [
     path('admin/', admin.site.urls),
 ]
 
 # ---------------------------------------------------------------------------
-# 2. Rutas de Vistas Web (HTML)
+# 2. rutas de vistas web (html)
 # ---------------------------------------------------------------------------
 web_urlpatterns = [
     path('', views.index, name='index'),
@@ -21,7 +21,7 @@ web_urlpatterns = [
 ]
 
 # ---------------------------------------------------------------------------
-# 3. Rutas de API (JSON para cliente de escritorio en Java)
+# 3. rutas de api (json para cliente de escritorio en java)
 # ---------------------------------------------------------------------------
 api_urlpatterns = [
     path('api/pokemon/', views.api_pokemon_listar, name='api_pokemon_listar'),
