@@ -31,19 +31,54 @@ main {
 /* ---- encabezado y pie (vienen de base.html) ---- */
 
 header nav {
+    display: flex;
+    gap: 8px;
     padding: 12px 16px;
 }
 
 header nav a {
     color: #2b2b2b;
+    background: rgba(255, 255, 255, 0.7);
     font-weight: bold;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     text-decoration: none;
     letter-spacing: 1px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 2px solid #2b2b2b;
 }
 
 header nav a:hover {
-    text-decoration: underline;
+    background: #fff;
+}
+
+header nav a.actual {
+    background: #2b2b2b;
+    color: #ffcb05;
+}
+
+/* mensajes de guardado / errores */
+.aviso {
+    width: 640px;
+    max-width: 100%;
+    margin: 0 auto 14px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    list-style: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.aviso-ok {
+    background: #e3f7e0;
+    color: #23651c;
+    border: 2px solid #4caf50;
+}
+
+.aviso-error {
+    background: #fff;
+    color: #b71c1c;
+    border: 2px solid #e53935;
 }
 
 footer {
@@ -191,24 +226,25 @@ footer {
     display: none;
 }
 
-.tipo.normal   { background: #a8a77a; }
-.tipo.fire     { background: #ff9d55; }
-.tipo.water    { background: #6390f0; color: #fff; }
-.tipo.grass    { background: #7ac74c; }
-.tipo.electric { background: #f7d02c; }
-.tipo.ice      { background: #96d9d6; }
-.tipo.fighting { background: #c22e28; color: #fff; }
-.tipo.poison   { background: #a33ea1; color: #fff; }
-.tipo.ground   { background: #e2bf65; }
-.tipo.flying   { background: #a98ff3; }
-.tipo.psychic  { background: #f95587; color: #fff; }
-.tipo.bug      { background: #a6b91a; }
-.tipo.rock     { background: #b6a136; }
-.tipo.ghost    { background: #735797; color: #fff; }
-.tipo.dragon   { background: #6f35fc; color: #fff; }
-.tipo.dark     { background: #705746; color: #fff; }
-.tipo.steel    { background: #b7b7ce; }
-.tipo.fairy    { background: #d685ad; }
+/* las clases salen del nombre del tipo en la BD sin acentos */
+.tipo.normal    { background: #a8a77a; }
+.tipo.fuego     { background: #ff9d55; }
+.tipo.agua      { background: #6390f0; color: #fff; }
+.tipo.planta    { background: #7ac74c; }
+.tipo.electrico { background: #f7d02c; }
+.tipo.hielo     { background: #96d9d6; }
+.tipo.lucha     { background: #c22e28; color: #fff; }
+.tipo.veneno    { background: #a33ea1; color: #fff; }
+.tipo.tierra    { background: #e2bf65; }
+.tipo.volador   { background: #a98ff3; }
+.tipo.psiquico  { background: #f95587; color: #fff; }
+.tipo.bicho     { background: #a6b91a; }
+.tipo.roca      { background: #b6a136; }
+.tipo.fantasma  { background: #735797; color: #fff; }
+.tipo.dragon    { background: #6f35fc; color: #fff; }
+.tipo.siniestro { background: #705746; color: #fff; }
+.tipo.acero     { background: #b7b7ce; }
+.tipo.hada      { background: #d685ad; }
 
 .descripcion {
     width: 100%;
@@ -221,6 +257,107 @@ footer {
     text-align: center;
     color: #333;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+#lista-pokemon li.vacio {
+    color: #888;
+    font-style: italic;
+    cursor: default;
+}
+
+/* ---- seccion guardar ---- */
+
+.formulario {
+    height: auto;
+    min-height: 430px;
+}
+
+.panel-campos {
+    width: 62%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background: #f8f7fc;
+    border-right: 4px solid #2b2b2b;
+}
+
+.panel-campos .fila {
+    display: flex;
+    gap: 10px;
+}
+
+.panel-campos label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #444;
+}
+
+.panel-campos label.crece {
+    flex: 2;
+}
+
+.panel-campos input,
+.panel-campos select,
+.panel-campos textarea {
+    width: 100%;
+    padding: 7px 9px;
+    border: 2px solid #d9d8e3;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: normal;
+    font-size: 0.85rem;
+    background: #fff;
+}
+
+.panel-campos textarea {
+    resize: vertical;
+}
+
+.panel-campos input:focus,
+.panel-campos select:focus,
+.panel-campos textarea:focus {
+    outline: none;
+    border-color: #e53935;
+}
+
+.boton {
+    align-self: flex-end;
+    padding: 9px 26px;
+    border: none;
+    border-radius: 20px;
+    background: #e53935;
+    color: #fff;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.boton:hover {
+    background: #c62828;
+}
+
+/* ---- seccion eliminar ---- */
+
+.boton-eliminar {
+    background: #2b2b2b;
+    color: #ffcb05;
+    border: 2px solid #fff;
+}
+
+.boton-eliminar:hover {
+    background: #000;
+}
+
+.nota {
+    color: #fff;
+    font-size: 0.75rem;
+    text-align: center;
 }
 
 /* el pikachu de la esquina */
@@ -251,11 +388,19 @@ footer {
         height: auto;
     }
 
-    .panel-lista {
+    .panel-lista,
+    .panel-campos {
         width: 100%;
-        height: 200px;
         border-right: none;
         border-bottom: 4px solid #2b2b2b;
+    }
+
+    .panel-lista {
+        height: 200px;
+    }
+
+    .panel-campos .fila {
+        flex-wrap: wrap;
     }
 
     .foto {

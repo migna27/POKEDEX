@@ -1,4 +1,5 @@
 {% extends "pokedex/base.html" %}
+{% load static %}
 
 {% block title %}Pokedex App{% endblock %}
 
@@ -8,7 +9,16 @@
 <div class="pokedex">
     <!-- lista de pokemon -->
     <section class="panel-lista">
-        <ul id="lista-pokemon"></ul>
+        <ul id="lista-pokemon">
+            {% for pokemon in pokemons %}
+                <li data-id="{{ pokemon.id }}">
+                    <span class="numero">#{{ pokemon.numero_pokedex|stringformat:"03d" }}</span>
+                    {{ pokemon.nombre }}
+                </li>
+            {% empty %}
+                <li class="vacio">Todavía no hay pokémon guardados.</li>
+            {% endfor %}
+        </ul>
     </section>
 
     <!-- pokemon seleccionado -->
@@ -26,5 +36,8 @@
     </section>
 </div>
 
-<img class="mascota" src="img/pikachu.png" alt="" onerror="this.style.display='none'">
+<img class="mascota" src="{% static 'img/pikachu.png' %}" alt="" onerror="this.style.display='none'">
+
+{{ datos|json_script:"datos-pokemon" }}
+<script src="{% static 'pokedex.js' %}"></script>
 {% endblock %}

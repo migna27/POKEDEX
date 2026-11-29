@@ -10,11 +10,22 @@
 <body>
     <header>
         <nav>
-            <a href="{% url 'index' %}">Pokédex</a>
+            {% url 'index' as url_ver %}
+            {% url 'guardar' as url_guardar %}
+            <a href="{{ url_ver }}" {% if request.path == url_ver %}class="actual"{% endif %}>Ver Pokédex</a>
+            <a href="{{ url_guardar }}" {% if request.path == url_guardar %}class="actual"{% endif %}>Guardar Pokémon</a>
+            {% url 'eliminar' as url_eliminar %}
+            <a href="{{ url_eliminar }}" {% if request.path == url_eliminar %}class="actual"{% endif %}>Eliminar Pokémon</a>
         </nav>
     </header>
 
     <main>
+        {% if messages %}
+            {% for mensaje in messages %}
+                <p class="aviso {% if mensaje.tags == 'error' %}aviso-error{% else %}aviso-ok{% endif %}">{{ mensaje }}</p>
+            {% endfor %}
+        {% endif %}
+
         {% block content %}{% endblock %}
     </main>
 

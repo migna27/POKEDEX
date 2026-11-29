@@ -1,0 +1,47 @@
+{% extends "pokedex/base.html" %}
+{% load static %}
+
+{% block title %}Eliminar Pokémon{% endblock %}
+
+{% block content %}
+<h1 class="titulo">Eliminar Pokémon</h1>
+
+<div class="pokedex">
+    <section class="panel-lista">
+        <ul id="lista-pokemon">
+            {% for pokemon in pokemons %}
+                <li data-id="{{ pokemon.id }}">
+                    <span class="numero">#{{ pokemon.numero_pokedex|stringformat:"03d" }}</span>
+                    {{ pokemon.nombre }}
+                </li>
+            {% empty %}
+                <li class="vacio">No hay pokémon para eliminar.</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="panel-detalle">
+        <div class="foto">
+            <img id="foto-pokemon" src="" alt="">
+        </div>
+
+        <div class="tipos">
+            <span class="tipo" id="tipo-1"></span>
+            <span class="tipo" id="tipo-2"></span>
+        </div>
+
+        <p class="descripcion" id="descripcion-pokemon"></p>
+
+        {% if pokemons %}
+            <form method="post" id="form-eliminar">
+                {% csrf_token %}
+                <input type="hidden" name="id" id="id-eliminar">
+                <button type="submit" class="boton boton-eliminar">Eliminar</button>
+            </form>
+        {% endif %}
+    </section>
+</div>
+
+{{ datos|json_script:"datos-pokemon" }}
+<script src="{% static 'pokedex.js' %}"></script>
+{% endblock %}
