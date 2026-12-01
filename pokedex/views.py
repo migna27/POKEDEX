@@ -10,9 +10,7 @@ from . import consultas, servicios
 from .entities import Pokemon
 
 
-# ===========================================================================
 # 1. auxiliares
-# ===========================================================================
 
 def _leer_json(request):
     """lee el cuerpo de la peticion y valida que sea un objeto json."""
@@ -33,9 +31,8 @@ def _leer_json(request):
     return datos, None
 
 
-# ===========================================================================
 # 2. vistas web (html)
-# ===========================================================================
+
 
 @require_GET
 def index(request):
@@ -87,6 +84,33 @@ def eliminar(request):
         'datos': servicios.preparar_datos_vista(pokemons),
     })
 
+@require_http_methods(['GET', 'POST'])
+def editar(request, id):
+    """muestra el formulario lleno con los datos del pokemon y guarda los cambios."""
+    pokemon = consultas.buscar_pokemon(id)
+    if not pokemon:
+        messages.error(request, 'Ese pokémon ya no existe.')
+        return redirect('index')
+
+    errores = []
+
+    if request.method == 'POST':
+        form = request.POST
+        editado, errores = servicios.editar_pokemon(pokemon.id, form)
+        if editado:
+            messages.success(request, f'{editado.nombre} se actualizó.')
+            return redirect('index')
+    else:
+        form = servicios.pokemon_a_formulario(pokemon)
+
+    return render(request, 'pokedex/editar.html', {
+        'pokemon': pokemon,
+        'tipos': consultas.listar_tipos(),
+        'zonas': consultas.listar_zonas(),
+        'errores': errores,
+        'form': form,
+        'url_sprite': Pokemon.URL_SPRITE,
+    })
 
 @require_GET
 def pokemon_detalle(request, id):
@@ -94,9 +118,9 @@ def pokemon_detalle(request, id):
     return HttpResponse(f'Detalle de Pokémon #{id} (pendiente de implementar)')
 
 
-# ===========================================================================
+
 # 3. api para java (json)
-# ===========================================================================
+
 
 @require_GET
 def api_pokemon_listar(request):
@@ -138,9 +162,27 @@ def api_pokemon_crear(request):
 @csrf_exempt
 @require_http_methods(['PUT', 'PATCH', 'POST'])
 def api_pokemon_modificar(request, id):
-    """endpoint reservado para actualizar un pokemon existente."""
-    return JsonResponse({'status': 'pendiente', 'endpoint': 'api_pokemon_modificar', 'id': id})
+    """recibe un json de java y actualiza un pokemon existente."""
+    pokemon = consultas.buscar_pokemon(id)
+    if not pokemon:
+        return JsonResponse(
+            {'status': 'error', 'mensaje': 'No existe ese pokémon.'},
+            status=404,
+        )
 
+    datos, error_json = _leer_json(request)
+    if error_json:
+        return error_json
+
+    # lo que java no mande se queda como estaba
+    completos = servicios.pokemon_a_formulario(pokemon)
+    completos.update(datos)
+
+    editado, errores = servicios.editar_pokemon(pokemon.id, completos)
+    if errores:
+        return JsonResponse({'status': 'error', 'errores': errores}, status=400)
+
+    return JsonResponse({'status': 'ok', 'data': editado.a_diccionario()})
 
 @csrf_exempt
 @require_http_methods(['DELETE', 'POST'])

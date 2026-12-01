@@ -342,6 +342,39 @@ footer {
     background: #c62828;
 }
 
+/* ---- boton editar ---- */
+
+.boton-editar {
+    align-self: center;
+    display: inline-block;
+    text-decoration: none;
+    background: #ffcb05;
+    color: #2b2b2b;
+    border: 2px solid #2b2b2b;
+}
+
+.boton-editar:hover {
+    background: #ffd84d;
+}
+
+.fila-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.boton-cancelar {
+    display: inline-block;
+    text-decoration: none;
+    background: #fff;
+    color: #2b2b2b;
+    border: 2px solid #2b2b2b;
+}
+
+.boton-cancelar:hover {
+    background: #eee;
+}
+
 /* ---- seccion eliminar ---- */
 
 .boton-eliminar {

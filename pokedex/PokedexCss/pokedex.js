@@ -5,6 +5,9 @@ const foto = document.getElementById('foto-pokemon');
 const descripcion = document.getElementById('descripcion-pokemon');
 const etiquetasTipo = [document.getElementById('tipo-1'), document.getElementById('tipo-2')];
 
+// solo existe en la pagina de ver
+const botonEditar = document.getElementById('boton-editar');
+
 // estos solo existen en la pagina de eliminar
 const campoId = document.getElementById('id-eliminar');
 const formEliminar = document.getElementById('form-eliminar');
@@ -24,6 +27,11 @@ function mostrar(item) {
         etiqueta.className = 'tipo' + (tipo ? ' ' + tipo.clase : '');
         etiqueta.textContent = tipo ? tipo.nombre : '';
     });
+
+    if (campoId) {
+        campoId.value = item.dataset.id;
+    
+    }
 
     if (campoId) {
         campoId.value = item.dataset.id;

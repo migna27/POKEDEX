@@ -3,26 +3,26 @@ from django.urls import path
 
 from . import views
 
-# ---------------------------------------------------------------------------
+
 # 1. administracion de django
-# ---------------------------------------------------------------------------
+
 admin_urlpatterns = [
     path('admin/', admin.site.urls),
 ]
 
-# ---------------------------------------------------------------------------
+
 # 2. rutas de vistas web (html)
-# ---------------------------------------------------------------------------
+
 web_urlpatterns = [
     path('', views.index, name='index'),
     path('guardar/', views.guardar, name='guardar'),
-    path('eliminar/', views.eliminar, name='eliminar'),
+    path('editar/<int:id>/', views.editar, name='editar'),
     path('pokemon/<int:id>/', views.pokemon_detalle, name='pokemon_detalle'),
 ]
 
-# ---------------------------------------------------------------------------
+
 # 3. rutas de api (json para cliente de escritorio en java)
-# ---------------------------------------------------------------------------
+
 api_urlpatterns = [
     path('api/pokemon/', views.api_pokemon_listar, name='api_pokemon_listar'),
     path('api/pokemon/<int:id>/', views.api_pokemon_detalle, name='api_pokemon_detalle'),

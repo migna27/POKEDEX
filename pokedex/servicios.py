@@ -24,7 +24,7 @@ def convertir_a_decimal_positivo(valor):
     return numero if numero > 0 else None
 
 
-def construir_pokemon(datos):
+def construir_pokemon(datos, id_actual=None):
     """valida los datos de entrada (web o json) y construye un objeto pokemon."""
     tipos_por_id = {str(tipo.id): tipo for tipo in consultas.listar_tipos()}
     zonas_por_id = {str(zona.id): zona for zona in consultas.listar_zonas()}
@@ -41,7 +41,7 @@ def construir_pokemon(datos):
 
     if numero is None:
         errores.append('El número de pokédex tiene que ser mayor a 0.')
-    elif consultas.numero_ocupado(numero):
+    elif consultas.numero_ocupado(numero, id_actual):
         errores.append(f'Ya hay un pokémon con el número {numero}.')
 
     if not nombre:
@@ -63,6 +63,7 @@ def construir_pokemon(datos):
 
     tipos = [tipo for tipo in (tipo1, tipo2) if tipo]
     pokemon = Pokemon(
+        id = id_actual,
         numero_pokedex=numero,
         nombre=nombre,
         descripcion=descripcion,
@@ -88,6 +89,32 @@ def registrar_pokemon(datos):
 
     return pokemon, []
 
+def editar_pokemon(id_pokemon, datos):
+    """valida y actualiza un pokemon que ya existe."""
+    pokemon, errores = construir_pokemon(datos, id_actual=id_pokemon)
+    if errores:
+        return None, errores
+
+    try:
+        consultas.actualizar_pokemon(pokemon)
+    except IntegrityError:
+        return None, ['No se pudo guardar, revisa que el número no esté repetido.']
+
+    return pokemon, []
+
+
+def pokemon_a_formulario(pokemon):
+    """devuelve lo que ya tiene guardado el pokemon, con los mismos nombres del formulario."""
+    return {
+        'numero': pokemon.numero_pokedex,
+        'nombre': pokemon.nombre,
+        'descripcion': pokemon.descripcion,
+        'altura': pokemon.altura,
+        'peso': pokemon.peso,
+        'zona': str(pokemon.zona.id),
+        'tipo1': str(pokemon.tipos[0].id) if len(pokemon.tipos) > 0 else '',
+        'tipo2': str(pokemon.tipos[1].id) if len(pokemon.tipos) > 1 else '',
+    }
 
 def preparar_datos_vista(pokemons):
     """prepara el diccionario {id: datos} que usa el javascript de las vistas."""

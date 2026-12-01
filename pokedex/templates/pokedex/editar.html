@@ -1,0 +1,109 @@
+{% extends "pokedex/base.html" %}
+
+{% block title %}Editar Pokémon{% endblock %}
+
+{% block content %}
+<h1 class="titulo">Editar a {{ pokemon.nombre }}</h1>
+
+{% if errores %}
+    <ul class="aviso aviso-error">
+        {% for error in errores %}
+            <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<form method="post" class="pokedex formulario">
+    {% csrf_token %}
+
+    <section class="panel-campos">
+        <div class="fila">
+            <label>
+                Número
+                <input type="number" name="numero" id="numero" min="1" value="{{ form.numero }}" required>
+            </label>
+            <label class="crece">
+                Nombre
+                <input type="text" name="nombre" maxlength="100" value="{{ form.nombre }}" required>
+            </label>
+        </div>
+
+        <div class="fila">
+            <label>
+                Tipo principal
+                <select name="tipo1" required>
+                    <option value="">--</option>
+                    {% for tipo in tipos %}
+                        <option value="{{ tipo.id }}" {% if form.tipo1 == tipo.id|stringformat:"s" %}selected{% endif %}>{{ tipo.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                Segundo tipo
+                <select name="tipo2">
+                    <option value="">Ninguno</option>
+                    {% for tipo in tipos %}
+                        <option value="{{ tipo.id }}" {% if form.tipo2 == tipo.id|stringformat:"s" %}selected{% endif %}>{{ tipo.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+
+        <div class="fila">
+            <label>
+                Altura (m)
+                <input type="number" name="altura" min="0.01" step="0.01" value="{{ form.altura }}" required>
+            </label>
+            <label>
+                Peso (kg)
+                <input type="number" name="peso" min="0.01" step="0.01" value="{{ form.peso }}" required>
+            </label>
+            <label class="crece">
+                Zona
+                <select name="zona" required>
+                    <option value="">--</option>
+                    {% for zona in zonas %}
+                        <option value="{{ zona.id }}" {% if form.zona == zona.id|stringformat:"s" %}selected{% endif %}>{{ zona.nombre }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+
+        <label>
+            Descripción
+            <textarea name="descripcion" rows="4" required>{{ form.descripcion }}</textarea>
+        </label>
+
+        <div class="fila-botones">
+            <a href="{% url 'index' %}" class="boton boton-cancelar">Cancelar</a>
+            <button type="submit" class="boton">Guardar cambios</button>
+        </div>
+    </section>
+
+    <section class="panel-detalle">
+        <div class="foto">
+            <img id="vista-previa" src="" alt="">
+        </div>
+        <p class="nota">La imagen sale sola con el número de la pokédex.</p>
+    </section>
+</form>
+
+<script>
+    const urlSprite = "{{ url_sprite|escapejs }}";
+    const campoNumero = document.getElementById('numero');
+    const vistaPrevia = document.getElementById('vista-previa');
+
+    function actualizarFoto() {
+        const numero = parseInt(campoNumero.value, 10);
+        if (numero > 0) {
+            vistaPrevia.src = urlSprite.replace('{}', numero);
+        } else {
+            vistaPrevia.setAttribute('src', '');
+        }
+    }
+
+    campoNumero.addEventListener('input', actualizarFoto);
+    vistaPrevia.addEventListener('error', () => vistaPrevia.setAttribute('src', ''));
+    actualizarFoto();
+</script>
+{% endblock %}

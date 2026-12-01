@@ -129,9 +129,16 @@ def buscar_pokemon(id):
     return pokemon
 
 
-def numero_ocupado(numero):
-    """indica si ya existe un pokemon con ese numero de pokedex."""
-    return bool(_consultar('SELECT 1 FROM pokemon WHERE numero_pokedex = %s', [numero]))
+def numero_ocupado(numero, sin_contar=None):
+    """indica si ya existe un pokemon con ese numero de pokedex.
+    sin_contar es el id del pokemon que se esta editando, para que no choque consigo mismo.
+    """
+    if sin_contar is None:
+        return bool(_consultar('SELECT 1 FROM pokemon WHERE numero_pokedex = %s', [numero]))
+    return bool(_consultar(
+        'SELECT 1 FROM pokemon WHERE numero_pokedex = %s AND id <> %s',
+        [numero, sin_contar],
+    ))
 
 
 def guardar_pokemon(pokemon):
@@ -170,3 +177,36 @@ def eliminar_pokemon(id):
     with connection.cursor() as cursor:
         cursor.execute('DELETE FROM pokemon WHERE id = %s', [id])
         return cursor.rowcount > 0
+
+def actualizar_pokemon(pokemon):
+    """actualiza los datos de un pokemon y vuelve a guardar sus tipos."""
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute(
+                '''
+                UPDATE pokemon
+                SET numero_pokedex = %s, nombre = %s, descripcion = %s,
+                    altura = %s, peso = %s, foto_url = %s, fk_zona = %s
+                WHERE id = %s
+                ''',
+                [
+                    pokemon.numero_pokedex,
+                    pokemon.nombre,
+                    pokemon.descripcion,
+                    pokemon.altura,
+                    pokemon.peso,
+                    pokemon.foto_url,
+                    pokemon.zona.id,
+                    pokemon.id,
+                ],
+            )
+
+            # los tipos viejos se borran y se ponen los nuevos
+            cursor.execute('DELETE FROM pokemon_tipo WHERE id_pokemon = %s', [pokemon.id])
+            for tipo in pokemon.tipos:
+                cursor.execute(
+                    'INSERT INTO pokemon_tipo (id_pokemon, id_tipo) VALUES (%s, %s)',
+                    [pokemon.id, tipo.id],
+                )
+
+    return pokemon
