@@ -16,6 +16,7 @@ admin_urlpatterns = [
 web_urlpatterns = [
     path('', views.index, name='index'),
     path('guardar/', views.guardar, name='guardar'),
+    path('eliminar/', views.eliminar, name='eliminar'),
     path('editar/<int:id>/', views.editar, name='editar'),
     path('pokemon/<int:id>/', views.pokemon_detalle, name='pokemon_detalle'),
 ]

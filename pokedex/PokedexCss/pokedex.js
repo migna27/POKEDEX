@@ -28,9 +28,8 @@ function mostrar(item) {
         etiqueta.textContent = tipo ? tipo.nombre : '';
     });
 
-    if (campoId) {
-        campoId.value = item.dataset.id;
-    
+    if (botonEditar) {
+        botonEditar.href = '/editar/' + item.dataset.id + '/';
     }
 
     if (campoId) {
